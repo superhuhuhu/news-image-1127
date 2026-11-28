@@ -153,7 +153,7 @@ const BODIES = [
 ];
 STORIES.forEach((headline, i) => {
   const y = 176 + i * 108;
-  fillRect(48, y, 6, 88, GOLD);
+  fillRect(48, y, 6, 74, GOLD);
   drawText(headline, 72, y, 3, INK);
   drawText(BODIES[i][0], 72, y + 36, 2, MUTED);
   drawText(BODIES[i][1], 72, y + 60, 2, MUTED);
