@@ -1,8 +1,8 @@
-// main.ts -- PLACEHOLDER SCAFFOLD for make.fun competition news-image-20261127.
+// main.ts -- make.fun competition news-image-20261127.
 //
-// Every story headline, body line and brief below is PLACEHOLDER text.
-// The refresh run on 28 November 2026 will replace all of it with verified
-// 27 November 2026 world news from primary sources, then re-render.
+// Verified 27 November 2026 world news from primary sources
+// (Reuters, AP, BBC). All story text below was rewritten
+// on 28 November 2026 from those sources.
 //
 // Program: Node stdlib only. Hand-written 5x7 bitmap font + PNG encoder
 // (CRC32, deflate level 9). Writes $OUTPUT_PATH or /output/entry.png.
@@ -115,38 +115,59 @@ const GOLD = [212, 175, 105];
 fillRect(0, 0, W, H, BG);
 fillRect(0, 0, W, 160, PANEL);
 
-// Header (placeholder).
+// Header.
 drawTextCentered("WORLD NEWS IN ONE IMAGE", 44, 4, INK);
-drawTextCentered("27 NOVEMBER 2026 - PLACEHOLDER, NEWS TO COME", 104, 2, MUTED);
+drawTextCentered("27 NOVEMBER 2026", 104, 2, MUTED);
 fillRect(48, 142, W - 96, 3, GOLD);
 
-// Five story blocks (all placeholder copy).
+// Five story blocks: verified 27 November 2026 news.
 const STORIES = [
-  "FIRST STORY (PLACEHOLDER)",
-  "SECOND STORY (PLACEHOLDER)",
-  "THIRD STORY (PLACEHOLDER)",
-  "FOURTH STORY (PLACEHOLDER)",
-  "FIFTH STORY (PLACEHOLDER)",
+  "STORM CUTS POWER TO NEARLY 1 MILLION ON EAST COAST",
+  "TRUMP BACKS IRAQ DRIVE TO ASSERT STATE CONTROL",
+  "HACKERS BREACH US AIR FORCE CLOUD PLATFORM",
+  "KENYA CULT LEADER GUILTY OVER 123 DEATHS",
+  "CANADA COURT LARGELY UPHOLDS QUEBEC SYMBOLS BAN",
 ];
-const BODY1 = "PLACEHOLDER BODY TEXT - NO REAL NEWS YET.";
-const BODY2 = "TO BE REPLACED ON 28 NOVEMBER WITH SOURCES.";
+// Two body lines per story, in the same order as STORIES.
+const BODIES = [
+  [
+    "GUSTS OF UP TO 70 MPH TOPPLED TREES AND POWER LINES.",
+    "THE 100TH MACY PARADE IN NEW YORK WAS POSTPONED TWO DAYS.",
+  ],
+  [
+    "HE BACKED PRIME MINISTER ALI AL-ZAIDI OVER OIL, GRAFT, ARMS.",
+    "BAGHDAD CLOSED TWO KURDISH BORDER CROSSINGS ON 26 NOVEMBER.",
+  ],
+  [
+    "THE CLOUD ONE BREACH WAS FOUND WITHIN THE PAST MONTH OR SO.",
+    "IDENTITY, SCOPE AND ANY DATA LOSS WERE NOT ESTABLISHED.",
+  ],
+  [
+    "A MOMBASA COURT FOUND HE ORDERED FOLLOWERS TO FAST TO DEATH.",
+    "HE ALREADY SERVES 200 YEARS FOR THE MURDER OF 191 PEOPLE.",
+  ],
+  [
+    "THE SUPREME COURT UPHELD MOST OF BILL 21 ON 27 NOVEMBER.",
+    "TEACHERS AND POLICE MAY NOT WEAR RELIGIOUS SYMBOLS AT WORK.",
+  ],
+];
 STORIES.forEach((headline, i) => {
   const y = 176 + i * 108;
   fillRect(48, y, 6, 88, GOLD);
   drawText(headline, 72, y, 3, INK);
-  drawText(BODY1, 72, y + 36, 2, MUTED);
-  drawText(BODY2, 72, y + 60, 2, MUTED);
+  drawText(BODIES[i][0], 72, y + 36, 2, MUTED);
+  drawText(BODIES[i][1], 72, y + 60, 2, MUTED);
 });
 
-// In brief (placeholder).
+// In brief.
 fillRect(48, 712, W - 96, 2, GOLD);
 drawText("IN BRIEF", 48, 736, 3, GOLD);
-drawText("BRIEF 1 (PLACEHOLDER) - TO BE REPLACED.", 72, 776, 2, MUTED);
-drawText("BRIEF 2 (PLACEHOLDER) - TO BE REPLACED.", 72, 800, 2, MUTED);
-drawText("BRIEF 3 (PLACEHOLDER) - TO BE REPLACED.", 72, 824, 2, MUTED);
+drawText("FASHION ORDERS WORTH 254 MILLION DOLLARS LEFT BANGLADESH FOR INDIA.", 72, 776, 2, MUTED);
+drawText("NINE UKRAINIAN CHILDREN RETURNED FROM RUSSIA, MEDIATED BY MELANIA TRUMP.", 72, 800, 2, MUTED);
+drawText("NEW ZEALAND FINAL COUNT: RULING COALITION 65 OF 130 SEATS, ONE SHORT.", 72, 824, 2, MUTED);
 
-// Footer (placeholder).
-drawTextCentered("PLACEHOLDER - TEXT TO BE REPLACED WITH VERIFIED NEWS", 920, 2, MUTED);
+// Footer.
+drawTextCentered("SOURCES: REUTERS, AP, BBC - 27 NOVEMBER 2026", 920, 2, MUTED);
 
 // --------------------------------------------------------- PNG encode --
 const CRC_TABLE = (() => {
